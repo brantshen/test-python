@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="card hero">
+    <h1>Me Ferdinand I create Stunning Things</h1>
+    <p>Please Create an account before you use ferdinand's Website. Thank you Mr Derrick</p>
+
+    {% if not g.user %}
+        <div class="actions">
+            <a class="button" href="{{ url_for('register') }}">Register</a>
+            <a class="button secondary" href="{{ url_for('login') }}">Login</a>
+        </div>
+    {% else %}
+        <div class="actions">
+            <a class="button" href="{{ url_for('dashboard') }}">Go to Dashboard</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
